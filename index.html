@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Pricing Plans</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6ff;
+    color: #17213b;
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #69758d;
+    margin-bottom: 30px;
+}
+
+.billing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.billing button {
+    border: none;
+    background: #1658d5;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.billing button:hover {
+    background: #1045a8;
+}
+
+.save {
+    background: #d8f8e5;
+    color: #16864c;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 32px 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    transition: 0.3s;
+    text-align: left;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.13);
+}
+
+.popular {
+    border: 2px solid #1658d5;
+}
+
+.tag {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1658d5;
+    color: white;
+    padding: 7px 17px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #778198;
+    font-size: 14px;
+}
+
+.price {
+    font-size: 42px;
+    font-weight: bold;
+    margin: 25px 0 5px;
+}
+
+.price span {
+    font-size: 14px;
+    color: #778198;
+    font-weight: normal;
+}
+
+.features {
+    list-style: none;
+    margin: 28px 0;
+}
+
+.features li {
+    margin-bottom: 17px;
+    color: #58647b;
+    font-size: 14px;
+}
+
+.features li::before {
+    content: "✓";
+    color: #16a36a;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.plan-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #1658d5;
+    background: white;
+    color: #1658d5;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.plan-btn:hover,
+.popular .plan-btn {
+    background: #1658d5;
+    color: white;
+}
+
+.footer {
+    margin-top: 35px;
+    color: #778198;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .pricing-cards {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: auto;
+        gap: 30px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Choose Your Perfect Plan</h1>
+
+    <p class="subtitle">
+        Simple and transparent pricing for everyone.
+    </p>
+
+    <div class="billing">
+        <button id="toggle">Monthly / Yearly</button>
+        <span class="save">Save 20%</span>
+    </div>
+
+    <div class="pricing-cards">
+
+        <!-- BASIC PLAN -->
+        <div class="card">
+            <h2>Basic</h2>
+            <p class="description">Perfect for beginners</p>
+
+            <div class="price">
+                $<span class="amount" data-month="9" data-year="7">9</span>
+                <span>/ month</span>
+            </div>
+
+            <ul class="features">
+                <li>5 Projects</li>
+                <li>Basic Analytics</li>
+                <li>Email Support</li>
+                <li>1 GB Storage</li>
+            </ul>
+
+            <button class="plan-btn" onclick="selectPlan('Basic')">
+                Get Started
+            </button>
+        </div>
+
+        <!-- PRO PLAN -->
+        <div class="card popular">
+            <div class="tag">MOST POPULAR</div>
+
+            <h2>Professional</h2>
+            <p class="description">Best for growing businesses</p>
+
+            <div class="price">
+                $<span class="amount" data-month="29" data-year="23">29</span>
+                <span>/ month</span>
+            </div>
+
+            <ul class="features">
+                <li>Unlimited Projects</li>
+                <li>Advanced Analytics</li>
+                <li>Priority Support</li>
+                <li>50 GB Storage</li>
+            </ul>
+
+            <button class="plan-btn" onclick="selectPlan('Professional')">
+                Get Started
+            </button>
+        </div>
+
+        <!-- ENTERPRISE PLAN -->
+        <div class="card">
+            <h2>Enterprise</h2>
+            <p class="description">For large organizations</p>
+
+            <div class="price">
+                $<span class="amount" data-month="99" data-year="79">99</span>
+                <span>/ month</span>
+            </div>
+
+            <ul class="features">
+                <li>Unlimited Projects</li>
+                <li>Premium Analytics</li>
+                <li>24/7 Support</li>
+                <li>Unlimited Storage</li>
+            </ul>
+
+            <button class="plan-btn" onclick="selectPlan('Enterprise')">
+                Contact Sales
+            </button>
+        </div>
+
+    </div>
+
+    <p class="footer">
+        © 2026 SaaS Pricing. All rights reserved.
+    </p>
+
+</div>
+
+<script>
+
+let yearly = false;
+
+document.getElementById("toggle").addEventListener("click", function() {
+
+    yearly = !yearly;
+
+    document.querySelectorAll(".amount").forEach(function(price) {
+
+        if(yearly) {
+            price.textContent = price.dataset.year;
+        } else {
+            price.textContent = price.dataset.month;
+        }
+
+    });
+
+    document.getElementById("toggle").textContent =
+        yearly ? "Yearly Selected" : "Monthly Selected";
+
+});
+
+function selectPlan(plan) {
+
+    alert("You selected the " + plan + " plan!");
+
+}
+
+</script>
+
+</body>
+</html>
